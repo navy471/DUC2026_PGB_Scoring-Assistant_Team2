@@ -1,123 +1,205 @@
-# Scoring Assistant (ប្រព័ន្ធស្វ័យប្រវត្តិកម្មបញ្ចូលពិន្ទុឆ្លាតវៃ)
+# DUC2026 PGB Scoring Assistant
 
-Scoring Assistant គឺជាប្រព័ន្ធ AI ស្វ័យប្រវត្តិកម្មសម្រាប់ជួយសម្រួលដល់ការបញ្ចូលពិន្ទុ និងគ្រប់គ្រងសិស្ស-ថ្នាក់រៀន ដោយប្រើប្រាស់បច្ចេកវិទ្យា OCR (Optical Character Recognition) ដើម្បីចាប់យកអត្តលេខសិស្ស និងពិន្ទុពីក្រដាសប្រឡងដែលបានស្កេនដោយស្វ័យប្រវត្តិ។
+ប្រព័ន្ធគ្រប់គ្រងសិស្ស ការប្រឡង និងពិន្ទុ ដែលជួយអានលេខសម្គាល់សិស្ស និងពិន្ទុពីសន្លឹកប្រឡងដោយ OCR ហើយអនុញ្ញាតឱ្យគ្រូពិនិត្យ និងបញ្ជាក់លទ្ធផលមុនបញ្ចូលទៅក្នុង Gradebook។
 
----
+> **សំខាន់៖** លទ្ធផល OCR គ្រាន់តែជាការណែនាំប៉ុណ្ណោះ។ សូមផ្ទៀងផ្ទាត់លេខសម្គាល់ និងពិន្ទុដោយមនុស្សមុនចុចបញ្ជាក់ ឬ Sync។
 
-## 🚀 តំណភ្ជាប់ប្រព័ន្ធផ្សាយផ្ទាល់ (Live Deployment Links)
+## មុខងារសំខាន់ៗ
 
-> [!TIP]
-> **ប្រព័ន្ធត្រូវបានដាក់ឱ្យដំណើរការលើ Cloud ជាសាធារណៈ (100% Live)** អ្នកអាចចូលប្រើប្រាស់បានភ្លាមៗទាំងលើកុំព្យូទ័រ និងទូរស័ព្ទដៃ៖
+- ចុះឈ្មោះ និងចូលប្រើប្រព័ន្ធតាមគណនីគ្រូ និងអ្នកគ្រប់គ្រង។
+- គ្រប់គ្រងសិស្ស និងនាំចូលបញ្ជីសិស្សពីឯកសារ ឬ Google Sheets។
+- គ្រប់គ្រងមុខវិជ្ជា ថ្នាក់ និង Assessment។
+- Upload សន្លឹកប្រឡងជាកញ្ចប់ និងតាមដានដំណើរការ OCR។
+- ប្រើ Gemini Vision ជាជម្រើសសម្រាប់អានអក្សរដៃ; ប្រើ Tesseract ជា fallback នៅពេល Gemini មិនបានកំណត់ ឬមិនដំណើរការ។
+- ផ្គូផ្គងលេខកូដ និងឈ្មោះដែលបានអានជាមួយបញ្ជីសិស្ស។
+- ពិនិត្យ និងកែសម្រួលលទ្ធផលដែលមាន confidence ទាប ឬមិនស្គាល់សិស្ស។
+- បញ្ជាក់ពិន្ទុ និង Sync ទៅ Gradebook; មើលរបាយការណ៍ និង export ពិន្ទុ។
+- គ្រប់គ្រងអ្នកប្រើប្រាស់ ការកំណត់ និងសំណើចែករំលែកទិន្នន័យ។
 
-| សេវាកម្ម (Service) | វេទិកា (Platform) | ស្ថានភាព (Status) | តំណភ្ជាប់ផ្ទាល់ (Direct Link) |
-| :--- | :--- | :--- | :--- |
-| 🎨 **Frontend Web App** | **Vercel** | [![Vercel](https://img.shields.io/badge/Vercel-Live-success?style=flat&logo=vercel)](https://duc2026pgbscoring-assistant.vercel.app) | 👉 **[duc2026pgbscoring-assistant.vercel.app](https://duc2026pgbscoring-assistant.vercel.app)** |
-| ⚙️ **Backend REST API** | **Render** | [![Render](https://img.shields.io/badge/Render-Live-success?style=flat&logo=render)](https://pgb-scoring-assistant-team2.onrender.com) | 👉 **[pgb-scoring-assistant-team2.onrender.com](https://pgb-scoring-assistant-team2.onrender.com)** |
-| 🗄️ **Database Engine** | **Supabase** | [![Supabase](https://img.shields.io/badge/Supabase-Connected-success?style=flat&logo=supabase)](https://supabase.com) | ☁️ **Cloud PostgreSQL** (Managed) |
-| 🐙 **Source Code Repo** | **GitHub** | [![GitHub](https://img.shields.io/badge/GitHub-Repo-blue?style=flat&logo=github)](https://github.com/navy471/DUC2026_PGB_Scoring-Assistant_Team2) | 📦 **[DUC2026_PGB_Scoring-Assistant_Team2](https://github.com/navy471/DUC2026_PGB_Scoring-Assistant_Team2)** |
+## របៀបដំណើរការទិន្នន័យ
 
-### 🔑 គណនីសម្រាប់ចូលប្រើប្រាស់សាកល្បង (Demo Login Credentials):
-* 🌐 **Website**: [https://duc2026pgbscoring-assistant.vercel.app](https://duc2026pgbscoring-assistant.vercel.app)
-* 📧 **Email**: `teacher@example.com`
-* 🔒 **Password**: `password123`
-*(គណនីនេះមានសិទ្ធិជា Administrator / Teacher សម្រាប់គ្រប់គ្រងទិន្នន័យ ស្កេន និងកែប្រែពិន្ទុទាំងអស់)*
+1. បង្កើត ឬនាំចូលបញ្ជីសិស្ស និងបង្កើតមុខវិជ្ជា/Assessment។
+2. Upload សន្លឹកប្រឡង និងជ្រើស Assessment ត្រឹមត្រូវ។
+3. OCR ព្យាយាមអានលេខសម្គាល់សិស្ស ឈ្មោះ និងពិន្ទុ។ ប្រព័ន្ធអាចបម្លែងពិន្ទុប្រភាគ ដូចជា `16.8/60` ទៅជាភាគរយ `28/100`។
+4. ប្រព័ន្ធផ្គូផ្គងលេខសម្គាល់/ឈ្មោះទៅបញ្ជីសិស្ស និងបង្ហាញ confidence និងសញ្ញាព្រមាន។
+5. គ្រូពិនិត្យ កែតម្រូវ និងចុច **Confirm & Sync** ដើម្បីរក្សាទុកពិន្ទុ។
 
----
+Gemini confidence មិនមែនជាការធានាភាពត្រឹមត្រូវទេ។ រូបភាពព្រិល ការសរសេរដោយដៃ និងបញ្ជីសិស្សមិនពេញលេញអាចបណ្ដាលឱ្យ OCR ឬការផ្គូផ្គងខុស។
 
-## 🏗️ ប្រព័ន្ធស្ថាបត្យកម្មរួម (System Architecture Overview)
+## បច្ចេកវិទ្យា
 
-```mermaid
-graph LR
-    User[Teacher / Admin] -->|Interacts with| Frontend[🎨 Frontend: React + Vite + TailwindCSS]
-    Frontend -->|REST APIs + JWT| Backend[⚙️ Backend: NestJS + Node.js]
-    Backend -->|Prisma ORM| Database[(🗄️ Database: Supabase PostgreSQL)]
-    Backend -->|OCR Processing| AI[🧠 OCR Engine: Tesseract.js + Jimp/Sharp]
+- **Frontend:** React, TypeScript, Vite, Tailwind CSS, Axios
+- **Backend:** Node.js, NestJS, TypeScript
+- **Database/ORM:** PostgreSQL, Prisma
+- **OCR:** Google Gemini API (ជាជម្រើស), Tesseract.js, Sharp, Jimp
+- **ដាក់ប្រើលើ Cloud:** មាន Vercel configuration សម្រាប់ Frontend; Backend អាចដាក់លើ Render ឬ Node.js host ផ្សេង។
+
+## រចនាសម្ព័ន្ធ Repository
+
+```text
+.
+├── backend/
+│   ├── prisma/          # Prisma schema, migrations និង seed
+│   ├── src/              # NestJS modules, API និង OCR
+│   └── uploads/          # ឯកសារស្កេនដែលរក្សាទុកក្នុង disk
+├── frontend/
+│   └── src/              # React pages, components និង contexts
+├── run-all.ps1           # បើក Backend និង Frontend ក្នុង PowerShell
+└── vercel.json           # Vercel build configuration សម្រាប់ Frontend
 ```
 
----
+## តម្រូវការមុនដំឡើង
 
-## 🎨 ១. Frontend (បច្ចេកវិទ្យាផ្នែកខាងមុខ)
+- Node.js **22 LTS** និង npm។
+- PostgreSQL ដែលអាចភ្ជាប់បាន (ឧទាហរណ៍ Supabase)។
+- Gemini API key ប្រសិនបើចង់ប្រើ Gemini OCR; បើមិនមាន ប្រព័ន្ធប្រើ Tesseract fallback។
 
-ផ្នែក Frontend ត្រូវបានបង្កើតឡើងយ៉ាងទំនើប (Modern UI/UX) ផ្ដោតលើល្បឿន និងភាពងាយស្រួលប្រើប្រាស់សម្រាប់លោកគ្រូ-អ្នកគ្រូ៖
+## ដំណើរការក្នុង Local Development
 
-| បច្ចេកវិទ្យា (Technology) | កំណែ (Version) | តួនាទី និងការប្រើប្រាស់ (Role & Usage) |
-| :--- | :--- | :--- |
-| **React** | `v19` | Library ចម្បងសម្រាប់បង្កើត User Interface បែប Single Page Application (SPA) |
-| **Vite** | `v8` | Frontend Build Tool & Dev Server ដែលមានល្បឿនលឿនបំផុត (Lightning-fast HMR) |
-| **TypeScript** | `v5+` | ភាសាកូដចម្បងដែលផ្ដល់នូវ Type Safety និងកាត់បន្ថយ Bug |
-| **Tailwind CSS** | `v3` | Utility-first CSS Framework សម្រាប់រចនា Interface បែប Glassmorphism ស្រស់ស្អាត |
-| **React Router DOM** | `v7` | គ្រប់គ្រង Route ទំព័រទាំងអស់ក្នុងប្រព័ន្ធ (`/students`, `/assessments`, `/verification`...) |
-| **Axios** | `v1.20` | HTTP Client សម្រាប់ទាក់ទងជាមួយ Backend API ព្រមទាំងមាន 401 Auto-Auth Interceptors |
-| **Lucide React** | Latest | បណ្តុំ Icons ដ៏ស្រស់ស្អាត និងទាន់សម័យទូទាំងប្រព័ន្ធ |
-| **Vercel** | Cloud | ទីតាំង Host ផ្នែក Frontend លើអ៊ីនធឺណិត (`duc2026pgbscoring-assistant.vercel.app`) |
+### 1. កំណត់ Backend
 
----
+បើក PowerShell នៅ root របស់ repository៖
 
-## ⚙️ ២. Backend (បច្ចេកវិទ្យាផ្នែកខាងក្រោយ)
+```powershell
+Set-Location .\backend
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+npm ci
+```
 
-ផ្នែក Backend ត្រូវបានបង្កើតឡើងតាមស្ថាបត្យកម្មកម្រិតសហគ្រាស (Enterprise-grade Modular Architecture)៖
+កែ `backend/.env` ដោយដាក់ connection string ផ្ទាល់ខ្លួន៖
 
-| បច្ចេកវិទ្យា (Technology) | កំណែ (Version) | តួនាទី និងការប្រើប្រាស់ (Role & Usage) |
-| :--- | :--- | :--- |
-| **NestJS** | `v12` | Progressive Node.js Framework បែប Modular (Controllers, Services, Modules) |
-| **Node.js** | `v20+` | JavaScript/TypeScript Server-side Runtime Environment |
-| **TypeScript** | `v5+` | ភាសាសរសេរកូដ Backend ទាំងស្រុងតាមបែប Object-Oriented Programming (OOP) |
-| **JWT & Passport** | `v12` | ប្រព័ន្ធសុវត្ថិភាព និង Authentication (JSON Web Tokens) ការពារ API Endpoints |
-| **Multer** | Latest | Middleware សម្រាប់គ្រប់គ្រងការ Upload ឯកសារ (រូបភាពក្រដាសប្រឡង, ឯកសារ Excel) |
-| **Tesseract.js** | `v7` | AI OCR Engine សម្រាប់អានអក្សរ និងលេខពីក្រដាសប្រឡង (`khm.traineddata` & `eng.traineddata`) |
-| **Sharp & Jimp** | Latest | Image Processing សម្រាប់កែច្នៃ បង្កើនកម្រិត Contrast និងកាត់រូបភាពមុនធ្វើ OCR |
-| **SheetJS (XLSX)** | Latest | Parser សម្រាប់អាន និងទាញយកទិន្នន័យពី Excel/CSV តាមទម្រង់តារាងកម្ពុជា |
-| **Render Cloud** | Cloud | ទីតាំង Host ផ្នែក Backend API លើអ៊ីនធឺណិត (`pgb-scoring-assistant-team2.onrender.com`) |
+```dotenv
+DATABASE_URL="postgresql://<USER>:<PASSWORD>@<POOLER_HOST>:6543/<DATABASE>?pgbouncer=true"
+DIRECT_URL="postgresql://<USER>:<PASSWORD>@<DIRECT_OR_SESSION_POOLER_HOST>:5432/<DATABASE>"
+GEMINI_API_KEY=<YOUR_GEMINI_API_KEY>
+PORT=3001
+```
 
----
+- `DATABASE_URL` ប្រើសម្រាប់ការភ្ជាប់របស់កម្មវិធី។
+- `DIRECT_URL` ប្រើដោយ Prisma សម្រាប់ migration។ ប្រើ connection ដែលអាចឈានដល់ពីម៉ាស៊ីន/host ដែលដំណើរការ migration។
+- `GEMINI_API_KEY` ជាជម្រើស។ កុំដាក់ key ពិតក្នុង Git ឬចែករំលែកវា។
+- នៅលើ hosting ដូចជា Render សូមទុកឱ្យ platform កំណត់ `PORT` ដោយស្វ័យប្រវត្តិ។
+- បើ password មានតួអក្សរពិសេសក្នុង URL ត្រូវ URL-encode វា។
 
-## 🗄️ ៣. Database (ប្រព័ន្ធផ្ទុកទិន្នន័យ)
+បង្កើត Prisma Client និងអនុវត្ត migrations៖
 
-ប្រព័ន្ធទិន្នន័យត្រូវបានរចនាឡើងយ៉ាងរឹងមាំដើម្បីរក្សាទុកព័ត៌មានសិស្ស ថ្នាក់រៀន មុខវិជ្ជា ពិន្ទុ និងរូបភាពស្កេន៖
+```powershell
+npx prisma generate
+npx prisma migrate status
+npx prisma migrate deploy
+```
 
-| ធាតុផ្សំ (Component) | បច្ចេកវិទ្យា (Technology) | សេចក្ដីលម្អិត និងតួនាទី (Details & Functionality) |
-| :--- | :--- | :--- |
-| **Database Engine** | **PostgreSQL (v15+)** | ប្រព័ន្ធទិន្នន័យប្រភេទ **Relational Database (SQL)** ដែលមានល្បឿនលឿន សុវត្ថិភាពខ្ពស់ និងអាចទុកទិន្នន័យបានច្រើន |
-| **ORM & Migrations** | **Prisma ORM (v5.22)** | គ្រប់គ្រង Database Schema, បង្កើត Migrations និងផ្តល់នូវ Type-safe Database Client |
-| **Cloud Database** | **Supabase (PostgreSQL)** | ប្រព័ន្ធ Cloud PostgreSQL Database ដំណើរការលើ Cloud ដោយផ្ទាល់ (មិនបាច់ប្រើ Docker) |
+បើ `migrate status` បង្ហាញ `P1001`, ពិនិត្យ hostname, port, ការអនុញ្ញាត network និង `DIRECT_URL` នៅក្នុង Supabase។ កុំដាក់ database password ឬ API key ក្នុងសារ error ឬ Git។
 
-### 📊 តារាងទិន្នន័យចម្បងក្នុង Database (Database Models):
-- 🧑‍🎓 **`User`**: រក្សាទុកគណនីគ្រូបង្រៀន និងអ្នកគ្រប់គ្រង (Admin / Teacher)
-- 🎒 **`Student`**: រក្សាទុកព័ត៌មានសិស្ស (Student ID, ឈ្មោះ, ភេទ, ថ្នាក់រៀន `class_name`...)
-- 📚 **`Subject`**: រក្សាទុកព័ត៌មានមុខវិជ្ជា (គណិតវិទ្យា, រូបវិទ្យា...)
-- 📝 **`Assessment`**: រក្សាទុកការប្រឡង (ឈ្មោះការប្រឡង, ពិន្ទុអតិបរមា, កាលបរិច្ឆេទ...)
-- 📷 **`ScannedPaper` & `ScanBatch`**: រក្សាទុក File រូបភាពក្រដាសប្រឡងដែលបានស្កេន
-- 🎯 **`Grade`**: រក្សាទុកពិន្ទុ និងស្ថានភាពនៃការផ្ទៀងផ្ទាត់ (Pending / Verified)
+ចាប់ផ្ដើម Backend៖
 
----
+```powershell
+npm run start:dev
+```
 
-## 💻 ៤. Programming Languages (ភាសាកូដដែលប្រើប្រាស់)
+Backend ប្រើ port `3001` ជា default ហើយបង្ហាញអាសយដ្ឋានក្នុង terminal។ អ្នកអាចបើក `http://localhost:3001` ដើម្បីពិនិត្យថា API ឆ្លើយតប។
 
-- **TypeScript**: ភាសាស្នូល **៩០%+** នៃគម្រោងទាំងមូល (ប្រើទាំង Frontend និង Backend)
-- **JavaScript (ESNext)**: ប្រើប្រាស់សម្រាប់ Configuration, Build Scripts និង Tooling
-- **HTML5 & CSS3**: ប្រើប្រាស់សម្រាប់រៀបចំ Layout និង Styling
-- **SQL**: ប្រើប្រាស់តាមរយៈ Prisma Schema និង Query ទៅកាន់ PostgreSQL
-- **PowerShell**: ប្រើប្រាស់សម្រាប់ Script បញ្ជា Run ប្រព័ន្ធទាំងអស់ (`run-all.ps1`)
+### 2. កំណត់ និងចាប់ផ្ដើម Frontend
 
----
+បើក PowerShell ថ្មីនៅ root របស់ repository៖
 
-## 🚀 ការតម្លើង និងដំណើរការប្រព័ន្ធ (Getting Started)
+```powershell
+Set-Location .\frontend
+npm ci
+```
 
-### ១. តម្រូវការជាមុន (Prerequisites)
-- [Node.js](https://nodejs.org/) (Version 18 ឬ 20+)
-- គណនី [Supabase](https://supabase.com/) សម្រាប់ Database (មិនបាច់ដំឡើង Docker ឡើយ)
+Frontend ប្រើ `http://localhost:3001` ជា API URL លំនាំដើម។ បើចង់កំណត់ដោយខ្លួនឯង បង្កើត `frontend/.env.local`៖
 
-### ២. ដំណើរការប្រព័ន្ធដោយស្វ័យប្រវត្តិ (Quick Start)
-បើក PowerShell នៅក្នុង Folder គម្រោង រួច Run Command តែមួយគត់៖
+```dotenv
+VITE_API_URL=http://localhost:3001
+```
+
+ចាប់ផ្ដើម Vite៖
+
+```powershell
+npm run dev
+```
+
+បើកអាសយដ្ឋានដែល Vite បង្ហាញក្នុង terminal (ជាទូទៅ `http://localhost:5173`)។
+
+### ចាប់ផ្ដើមសេវាទាំងពីរដោយ script
+
+ពី PowerShell នៅ root របស់ repository៖
+
 ```powershell
 .\run-all.ps1
 ```
-Script នេះនឹងចាប់ផ្តើមដំណើរការ៖
-1. 🗄️ **Supabase Database** (ភ្ជាប់ទៅកាន់ Cloud PostgreSQL ដោយស្វ័យប្រវត្តិ)
-2. ⚙️ **Backend NestJS** (Port `3000`)
-3. 🎨 **Frontend Vite** (Port `5173`)
 
-### ៣. គណនី Default សម្រាប់ចូលប្រើប្រាស់
-- **URL**: `http://localhost:5173/login`
-- **Email**: `teacher@example.com`
-- **Password**: `password123`
+Script នេះបើក Backend និង Frontend ក្នុង PowerShell windows ដាច់ដោយឡែក។ ត្រូវកំណត់ `backend/.env` មុនប្រើ។
+
+## Commands សម្រាប់ Build, Test និង Lint
+
+រត់ command ក្នុងថតសេវាដែលត្រូវការ។
+
+### Backend
+
+```powershell
+npm run build
+npm test
+npm run test:e2e
+npm run lint
+```
+
+### Frontend
+
+```powershell
+npm run build
+npm run lint
+```
+
+## Environment Variables
+
+| Variable | ត្រូវការ? | គោលបំណង |
+| --- | --- | --- |
+| `DATABASE_URL` | ត្រូវការ | PostgreSQL connection សម្រាប់កម្មវិធី |
+| `DIRECT_URL` | ត្រូវការ | PostgreSQL connection សម្រាប់ Prisma migrations |
+| `GEMINI_API_KEY` | ជាជម្រើស | បើក Gemini OCR; បើគ្មាន ប្រើ Tesseract fallback |
+| `PORT` | ជាជម្រើស | Port របស់ Backend; local default គឺ `3001` ហើយ hosting អាចកំណត់ដោយខ្លួនឯង |
+| `VITE_API_URL` | ជាជម្រើស | API base URL របស់ Frontend; local default គឺ `http://localhost:3001` |
+
+`GEMINI_API_KEY` ត្រូវដាក់តែក្នុង Backend environment ប៉ុណ្ណោះ។ នៅពេល Gemini OCR ដំណើរការ រូបភាពសន្លឹកប្រឡងត្រូវបានផ្ញើទៅ Google API ដើម្បីវិភាគ។ សូមពិនិត្យគោលការណ៍ឯកជនភាព និងការអនុញ្ញាតប្រើទិន្នន័យសិស្សរបស់ស្ថាប័នមុនបើកមុខងារនេះ។
+
+## Database និងការរក្សាទុកឯកសារ
+
+Prisma schema មាន models សម្រាប់ User, Student, Subject, Assessment, ScanBatch, ScannedPaper, RecognizedResult, Grade, VerificationLog និង DataShareRequest។ Migration files ស្ថិតនៅ `backend/prisma/migrations`។
+
+ឯកសារស្កេនបច្ចុប្បន្នត្រូវបានរក្សាទុកក្នុង `backend/uploads` លើ disk របស់ Backend។ Filesystem របស់ hosting ខ្លះអាចត្រូវបានលុបពេល deploy ឬ restart។ សម្រាប់ production សូមភ្ជាប់ persistent disk ទៅថតនេះ ឬប្ដូរទៅ object storage មុនរក្សាទុកឯកសារសំខាន់ៗ។
+
+## Deployment
+
+### Frontend — Vercel
+
+Repository មាន [Vercel configuration](./vercel.json) រួចហើយ។
+
+1. ភ្ជាប់ repository ទៅ Vercel និងកំណត់ project root ជា repository root។
+2. កំណត់ environment variable `VITE_API_URL` ជា public base URL របស់ Backend (គ្មាន path ដូចជា `/auth`)។
+3. Build/output settings ប្រើតាម `vercel.json`; បន្ទាប់ពីប្ដូរ `VITE_API_URL` ត្រូវ redeploy Frontend។
+
+### Backend — Render ឬ Node.js host
+
+ឧទាហរណ៍ settings សម្រាប់ Render៖
+
+- **Root Directory:** `backend`
+- **Build Command:** `npm ci && npx prisma generate && npm run build`
+- **Start Command:** `npm run start:prod`
+- **Environment:** កំណត់ `DATABASE_URL`, `DIRECT_URL` និង `GEMINI_API_KEY` (បើប្រើ Gemini) ក្នុង dashboard របស់ hosting។
+
+មុន deploy migration ថ្មី សូមសាក `npx prisma migrate status` ហើយដំណើរការ `npx prisma migrate deploy` ពី environment ដែលអាចភ្ជាប់ `DIRECT_URL` បាន។ កុំដាក់ secrets ក្នុង Vercel frontend variables ឬ source code។
+
+មុនបើកសម្រាប់សាធារណៈ សូមកំណត់ CORS ឱ្យអនុញ្ញាតតែ domain របស់ Frontend និងរៀបចំ persistent storage សម្រាប់ uploads។ កុំសន្មត់ថាឯកសារដែលដាក់លើ disk បណ្ដោះអាសន្ននឹងនៅសល់ក្រោយ redeploy។
+
+## សុវត្ថិភាព និងការផ្ទៀងផ្ទាត់
+
+- កុំ commit `backend/.env` ឬ `frontend/.env.local`។ ប្រើ environment variables របស់ hosting សម្រាប់ production។
+- កុំប្រើ demo password ឬ credentials ពីឯកសារសាធារណៈ។ បង្កើតគណនីផ្ទាល់ខ្លួន និងប្រើ password ខ្លាំង។
+- ពិនិត្យលេខសម្គាល់ និងពិន្ទុ OCR ដោយដៃមុនបញ្ជាក់។ Confidence score មិនធានាភាពត្រឹមត្រូវទេ។
+- រក្សាសោ Gemini សម្ងាត់ និងពិនិត្យការអនុញ្ញាតផ្ញើរូបភាពសន្លឹកប្រឡងទៅសេវាខាងក្រៅ។
+
+## License
+
+Repository នេះមិនបានកំណត់ license សម្រាប់ការប្រើប្រាស់ ឬចែកចាយទេ។ សូមទាក់ទងម្ចាស់ repository មុនយកទៅប្រើ ឬចែកចាយបន្ត។
