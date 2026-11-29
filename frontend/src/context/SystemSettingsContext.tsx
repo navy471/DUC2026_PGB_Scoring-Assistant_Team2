@@ -56,7 +56,7 @@ export const SystemSettingsProvider: React.FC<{ children: React.ReactNode }> = (
   const [settings, setSettings] = useState<SystemSettings>(DEFAULT_SETTINGS);
   const [loading, setLoading] = useState(true);
 
-  const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:3000';
+  const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:3001';
 
   const refreshSettings = async () => {
     try {

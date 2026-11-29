@@ -17,7 +17,7 @@ export const Login = ({ requiredRole = 'TEACHER' }: { requiredRole?: LoginRole }
     e.preventDefault();
     setLoading(true);
     try {
-      const response = await axios.post(`${import.meta.env.VITE_API_URL || 'http://localhost:3000'}/auth/login`, {
+      const response = await axios.post(`${import.meta.env.VITE_API_URL || 'http://localhost:3001'}/auth/login`, {
         email,
         password,
       });
@@ -32,7 +32,7 @@ export const Login = ({ requiredRole = 'TEACHER' }: { requiredRole?: LoginRole }
       if (error?.response?.status === 401) {
         alert('Login failed: អ៊ីមែល ឬពាក្យសម្ងាត់មិនត្រឹមត្រូវ (Invalid email or password)');
       } else if (!error?.response) {
-        alert(`មិនអាចទាក់ទងទៅ Backend Server បានឡើយ (${import.meta.env.VITE_API_URL || 'http://localhost:3000'})\nសូមប្រាកដថា Backend កំពុងដំណើរការ!`);
+        alert(`មិនអាចទាក់ទងទៅ Backend Server បានឡើយ (${import.meta.env.VITE_API_URL || 'http://localhost:3001'})\nសូមប្រាកដថា Backend កំពុងដំណើរការ!`);
       } else {
         alert(error?.response?.data?.message || 'Login failed. Please check credentials.');
       }

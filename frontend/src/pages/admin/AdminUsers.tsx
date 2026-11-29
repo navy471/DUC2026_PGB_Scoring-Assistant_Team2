@@ -42,7 +42,7 @@ export const AdminUsers = () => {
     message: ''
   });
 
-  const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:3000';
+  const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:3001';
 
   useEffect(() => {
     fetchUsers();

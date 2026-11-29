@@ -12,7 +12,7 @@ export const AdminOverview = ({ onSwitchToTeacher }: { onSwitchToTeacher?: () =>
   const [usersCount, setUsersCount] = useState({ total: 0, teachers: 0, admins: 0 });
   const [loading, setLoading] = useState(true);
 
-  const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:3000';
+  const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:3001';
 
   useEffect(() => {
     const fetchData = async () => {
