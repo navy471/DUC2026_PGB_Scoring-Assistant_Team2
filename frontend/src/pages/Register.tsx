@@ -44,7 +44,7 @@ export const Register = () => {
     setLoading(true);
     try {
       const response = await axios.post(
-        `${import.meta.env.VITE_API_URL || 'http://localhost:3000'}/auth/register`,
+        `${import.meta.env.VITE_API_URL || 'http://localhost:3001'}/auth/register`,
         {
           name: name.trim(),
           email: email.trim().toLowerCase(),

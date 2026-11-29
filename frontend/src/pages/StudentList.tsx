@@ -40,7 +40,7 @@ export const StudentList = () => {
 
   const fetchStudents = async () => {
     try {
-      const res = await axios.get(`${import.meta.env.VITE_API_URL || 'http://localhost:3000'}/students`, {
+      const res = await axios.get(`${import.meta.env.VITE_API_URL || 'http://localhost:3001'}/students`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       setStudents(res.data);
@@ -99,11 +99,11 @@ export const StudentList = () => {
       };
 
       if (editingId) {
-        await axios.put(`${import.meta.env.VITE_API_URL || 'http://localhost:3000'}/students/${editingId}`, payload, {
+        await axios.put(`${import.meta.env.VITE_API_URL || 'http://localhost:3001'}/students/${editingId}`, payload, {
           headers: { Authorization: `Bearer ${token}` }
         });
       } else {
-        await axios.post(`${import.meta.env.VITE_API_URL || 'http://localhost:3000'}/students`, payload, {
+        await axios.post(`${import.meta.env.VITE_API_URL || 'http://localhost:3001'}/students`, payload, {
           headers: { Authorization: `Bearer ${token}` }
         });
       }
@@ -133,7 +133,7 @@ export const StudentList = () => {
 
   const handleDelete = async (id: string) => {
     try {
-      await axios.delete(`${import.meta.env.VITE_API_URL || 'http://localhost:3000'}/students/${id}`, {
+      await axios.delete(`${import.meta.env.VITE_API_URL || 'http://localhost:3001'}/students/${id}`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       await fetchStudents();
@@ -150,7 +150,7 @@ export const StudentList = () => {
     setIsSubmittingClass(true);
     try {
       await axios.put(
-        `${import.meta.env.VITE_API_URL || 'http://localhost:3000'}/students/class/${encodeURIComponent(editingClass.oldName)}`,
+        `${import.meta.env.VITE_API_URL || 'http://localhost:3001'}/students/class/${encodeURIComponent(editingClass.oldName)}`,
         { new_class_name: editingClass.newName.trim() },
         { headers: { Authorization: `Bearer ${token}` } }
       );
@@ -170,7 +170,7 @@ export const StudentList = () => {
     if (!deleteClassTarget) return;
     try {
       await axios.delete(
-        `${import.meta.env.VITE_API_URL || 'http://localhost:3000'}/students/class/${encodeURIComponent(deleteClassTarget)}`,
+        `${import.meta.env.VITE_API_URL || 'http://localhost:3001'}/students/class/${encodeURIComponent(deleteClassTarget)}`,
         { headers: { Authorization: `Bearer ${token}` } }
       );
       if (selectedClass === deleteClassTarget) {
